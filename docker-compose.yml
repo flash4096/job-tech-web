@@ -1,0 +1,35 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jobtech_web
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=dokploy-network"
+      - "traefik.http.routers.jobtech-http.entrypoints=web"
+      - "traefik.http.routers.jobtech-http.rule=Host(`jobtech.dockflow.duckdns.org`)"
+      - "traefik.http.routers.jobtech-http.middlewares=jobtech-https-redirect"
+      - "traefik.http.middlewares.jobtech-https-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.jobtech-https-redirect.redirectscheme.permanent=true"
+      - "traefik.http.routers.jobtech-https.entrypoints=websecure"
+      - "traefik.http.routers.jobtech-https.rule=Host(`jobtech.dockflow.duckdns.org`)"
+      - "traefik.http.routers.jobtech-https.tls=true"
+      - "traefik.http.routers.jobtech-https.tls.certresolver=letsencrypt"
+      - "traefik.http.services.jobtech-web.loadbalancer.server.port=3000"
+
+networks:
+  dokploy-network:
+    external: true
