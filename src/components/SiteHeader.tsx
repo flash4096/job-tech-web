@@ -15,6 +15,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
+          data-brand-logo="true"
           className="group inline-flex shrink-0 items-center gap-2.5 rounded-lg py-1.5 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           aria-label="JOB-TECH sp. z o.o. — Strona główna"
         >

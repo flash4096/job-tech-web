@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, HelpCircle } from "lucide-react";
 import { CtaBanner } from "@/components/CtaBanner";
 import { COMPANY_INFO, FAQ_ITEMS, PROCESS_STEPS } from "@/content/jobtech";
 
@@ -73,17 +73,24 @@ export default function ProcesPage() {
           </div>
 
           <div className="mt-8 space-y-4">
-            {FAQ_ITEMS.map((item) => (
-              <div
+            {FAQ_ITEMS.map((item, idx) => (
+              <details
                 key={item.q}
-                className="rounded-2xl border border-[#DCE4EE] bg-[#F7F9FC] p-6"
+                open={idx === 0}
+                className="group rounded-2xl border border-[#DCE4EE] bg-[#F7F9FC] transition-colors open:border-[#1D4ED8]/40 open:bg-white"
               >
-                <h3 className="flex items-start gap-2.5 text-base font-bold text-[#0F1E33]">
-                  <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
-                  <span>{item.q}</span>
-                </h3>
-                <p className="mt-2.5 pl-7.5 text-sm leading-relaxed text-[#475569]">{item.a}</p>
-              </div>
+                <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-bold text-[#0F1E33] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-start gap-2.5">
+                    <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                    <span>{item.q}</span>
+                  </span>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-[#475569] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="px-5 pb-5 pl-12 text-sm leading-relaxed text-[#475569]">{item.a}</p>
+              </details>
             ))}
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Building2, Clock, Mail, MapPin, Phone, Scale } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { CopyButton } from "@/components/CopyButton";
 import { COMPANY_INFO, KONTAKT_COPY } from "@/content/jobtech";
 
 export const metadata: Metadata = {
@@ -33,10 +34,10 @@ export default async function KontaktPage({ searchParams }: KontaktPageProps) {
         </div>
       </section>
 
-      <section id="kontakt-sekcja" className="py-12 sm:py-16">
+      <section id="kontakt-sekcja" className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="order-2 lg:order-1 lg:col-span-5">
               <div className="rounded-2xl border border-[#DCE4EE] bg-white p-6 shadow-sm sm:p-8">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
                   <Scale className="h-4 w-4" aria-hidden="true" />
@@ -70,7 +71,7 @@ export default async function KontaktPage({ searchParams }: KontaktPageProps) {
                       <span className="block text-[11px] font-medium uppercase tracking-wider text-[#475569]">
                         E-mail
                       </span>
-                      <span className="text-sm font-bold">{COMPANY_INFO.email}</span>
+                      <span className="text-sm font-bold break-all">{COMPANY_INFO.email}</span>
                     </div>
                   </a>
 
@@ -95,20 +96,29 @@ export default async function KontaktPage({ searchParams }: KontaktPageProps) {
                       <dd>{COMPANY_INFO.address}</dd>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-3 pt-1">
-                    <div>
-                      <dt className="text-xs font-semibold uppercase text-[#475569]">NIP</dt>
-                      <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.nip}</dd>
+                  <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                    <div className="flex items-center justify-between rounded-lg bg-[#F7F9FC] px-3 py-2">
+                      <div>
+                        <dt className="text-xs font-semibold uppercase text-[#475569]">NIP</dt>
+                        <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.nip}</dd>
+                      </div>
+                      <CopyButton value={COMPANY_INFO.nip} label="NIP" />
                     </div>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase text-[#475569]">REGON</dt>
-                      <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.regon}</dd>
+                    <div className="flex items-center justify-between rounded-lg bg-[#F7F9FC] px-3 py-2">
+                      <div>
+                        <dt className="text-xs font-semibold uppercase text-[#475569]">REGON</dt>
+                        <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.regon}</dd>
+                      </div>
+                      <CopyButton value={COMPANY_INFO.regon} label="REGON" />
                     </div>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase text-[#475569]">KRS</dt>
-                      <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.krs}</dd>
+                    <div className="flex items-center justify-between rounded-lg bg-[#F7F9FC] px-3 py-2">
+                      <div>
+                        <dt className="text-xs font-semibold uppercase text-[#475569]">KRS</dt>
+                        <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.krs}</dd>
+                      </div>
+                      <CopyButton value={COMPANY_INFO.krs} label="KRS" />
                     </div>
-                    <div>
+                    <div className="rounded-lg bg-[#F7F9FC] px-3 py-2">
                       <dt className="text-xs font-semibold uppercase text-[#475569]">Kapitał zakładowy</dt>
                       <dd className="font-mono-code font-bold text-[#0F1E33]">{COMPANY_INFO.capital}</dd>
                     </div>
@@ -124,7 +134,7 @@ export default async function KontaktPage({ searchParams }: KontaktPageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="order-1 lg:order-2 lg:col-span-7">
               <ContactForm initialCategory={params.typ} initialScale={params.skala} />
             </div>
           </div>
