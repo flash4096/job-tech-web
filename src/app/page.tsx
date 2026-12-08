@@ -83,7 +83,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="relative overflow-hidden rounded-2xl shadow-xl aspect-video border border-[#DCE4EE]">
-                <Image src="/images/hero.png" alt="Zespół specjalistów" fill className="object-cover" priority />
+                <Image src="/images/hero_v2.png" alt="Zespół specjalistów" fill className="object-cover" priority />
               </div>
               <div className="rounded-2xl border border-[#DCE4EE] bg-[#0F1E33] p-6 text-white shadow-xl sm:p-8">
                 <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
@@ -207,10 +207,10 @@ export default function HomePage() {
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SECTORS.map((sector) => {
               const imageSrc =
-                sector.title === "Produkcja przemysłowa" ? "/images/production.png" :
-                sector.title === "Budownictwo i montaże" ? "/images/construction.png" :
-                sector.title === "Logistyka i magazyny" ? "/images/logistics.png" :
-                "/images/production.png";
+                sector.title === "Produkcja przemysłowa" ? "/images/production_v2.png" :
+                sector.title === "Budownictwo i montaże" ? "/images/construction_v2.png" :
+                sector.title === "Logistyka i magazyny" ? "/images/logistics_v2.png" :
+                "/images/production_v2.png";
 
               return (
               <div
@@ -259,7 +259,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="relative overflow-hidden rounded-2xl shadow-sm aspect-video border border-[#DCE4EE]">
-                <Image src="/images/legal_support.png" alt="Obsługa formalno-prawna" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" />
+                <Image src="/images/legal_support_v2.png" alt="Obsługa formalno-prawna" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" />
               </div>
               <div className="flex-1 rounded-2xl border border-[#DCE4EE] bg-[#F7F9FC] p-6 sm:p-8">
                 <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[#C2410C]">
